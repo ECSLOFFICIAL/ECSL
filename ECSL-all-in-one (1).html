@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="ECSL — Europe Counter Strike League. Независимая рейтинговая платформа CS2.">
+<title>ECSL — Europe Counter Strike League</title>
+<style>
+:root {
+  --bg: #080808;
+  --panel: rgba(22,22,22,.88);
+  --panel2: #141414;
+  --line: #2e2e2e;
+  --line2: #3a3a3a;
+  --muted: #8a8a8a;
+  --text: #f2f2f2;
+  --soft: #c4c4c4;
+  --white: #fff;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  font: 14px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background: #080808;
+  min-height: 100vh;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 18% 8%, #4a4a4a 0, transparent 30%),
+    radial-gradient(ellipse at 82% 28%, #2a2a2a 0, transparent 32%),
+    radial-gradient(ellipse at 55% 90%, #222 0, transparent 35%),
+    linear-gradient(125deg, #050505, #151515 48%, #050505);
+  background-size: 140% 140%;
+  animation: bgshift 18s ease-in-out infinite alternate;
+}
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.72));
+}
+@keyframes bgshift { to { background-position: 100% 80%; } }
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.shell { max-width: 1440px; margin: auto; padding: 0 28px; }
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8,8,8,.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid #262626;
+}
+.top {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 200px;
+  flex-shrink: 0;
+}
+.mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #eee;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  letter-spacing: -3px;
+  font-size: 19px;
+  transform: skew(-7deg);
+}
+.brand b { font-size: 19px; letter-spacing: 2px; }
+.brand small {
+  display: block;
+  color: #888;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: -2px;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  align-items: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a, nav button {
+  border: 0;
+  background: transparent;
+  color: #999;
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  white-space: nowrap;
+  transition: .15s;
+}
+nav a:hover, nav button:hover,
+nav a.active, nav button.active {
+  background: #242424;
+  color: #fff;
+}
+
+.actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+
+.btn {
+  border: 1px solid #404040;
+  background: #171717;
+  color: #eee;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 12px;
+  transition: .18s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover {
+  background: #eee;
+  color: #080808;
+  border-color: #eee;
+  transform: translateY(-1px);
+}
+.btn.primary {
+  background: #f2f2f2;
+  color: #090909;
+  border-color: #f2f2f2;
+}
+.btn.ghost { background: transparent; }
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Main */
+main { padding: 32px 0 70px; }
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.4px;
+  color: #999;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.hero {
+  padding: 36px 0 26px;
+  display: grid;
+  grid-template-columns: 1.4fr .6fr;
+  gap: 24px;
+  align-items: end;
+}
+.hero h1 {
+  font-size: clamp(36px, 5.8vw, 74px);
+  line-height: .96;
+  letter-spacing: -3.5px;
+  margin: 12px 0 16px;
+  font-weight: 900;
+}
+.hero h1 span { color: #8a8a8a; }
+.hero p { color: #999; max-width: 620px; margin: 0; font-size: 14px; }
+
+.hero-card, .panel, .stat {
+  background: linear-gradient(145deg, rgba(34,34,34,.9), rgba(12,12,12,.85));
+  border: 1px solid #323232;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero-card { padding: 22px; }
+.hero-card strong { font-size: 27px; display: block; letter-spacing: -0.5px; }
+.hero-card p { font-size: 12px; color: #999; margin: 6px 0 14px; }
+.hero-card .mini {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #333;
+  padding-top: 12px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 12px 0 26px;
+}
+.stat { padding: 17px 18px; }
+.stat label {
+  display: block;
+  color: #888;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+}
+.stat strong {
+  font-size: 26px;
+  display: block;
+  margin-top: 4px;
+  letter-spacing: -1px;
+}
+.stat small { color: #777; font-size: 11px; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px;
+  margin: 28px 0 14px;
+}
+.section-head h2 {
+  margin: 4px 0 0;
+  font-size: 23px;
+  letter-spacing: -.6px;
+}
+.section-head p { margin: 0; color: #888; font-size: 12px; }
+
+.panel { padding: 20px; margin-bottom: 16px; }
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.field {
+  background: #101010;
+  color: #eee;
+  border: 1px solid #363636;
+  border-radius: 9px;
+  padding: 10px 12px;
+  outline: none;
+  min-width: 140px;
+}
+.field:focus { border-color: #999; }
+.field:disabled { opacity: .55; }
+.search { flex: 1; min-width: 180px; }
+
+.table-wrap { overflow: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+th {
+  text-align: left;
+  color: #777;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  font-weight: 800;
+  padding: 11px 10px;
+  border-bottom: 1px solid #353535;
+}
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #222;
+  font-size: 12px;
+}
+tr:last-child td { border-bottom: 0; }
+tbody tr { transition: .12s; }
+tbody tr:hover { background: rgba(255,255,255,.04); }
+
+.rank { font-weight: 900; font-size: 15px; width: 48px; }
+.team {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 180px;
+}
+.logo {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #4a4a4a;
+  background: linear-gradient(135deg, #3a3a3a, #111);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #eee;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.team b { display: block; font-size: 13px; }
+.team small { color: #777; font-size: 10px; }
+.points { font-weight: 900; font-variant-numeric: tabular-nums; }
+.up { color: #d4d4d4; }
+.down { color: #777; }
+.muted { color: #888; }
+.tag {
+  display: inline-flex;
+  padding: 4px 9px;
+  border: 1px solid #3a3a3a;
+  border-radius: 99px;
+  color: #bbb;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #262626;
+}
+.match:last-child { border: 0; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+.teamcard {
+  padding: 17px;
+  border: 1px solid #323232;
+  background: rgba(18,18,18,.85);
+  border-radius: 14px;
+  transition: .15s;
+}
+.teamcard:hover {
+  border-color: #4a4a4a;
+  transform: translateY(-2px);
+}
+.teamcard h3 { margin: 10px 0 4px; font-size: 15px; }
+.teamcard p { color: #888; font-size: 11px; margin: 0 0 12px; }
+.teamcard .row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #2e2e2e;
+  padding-top: 11px;
+  color: #999;
+  font-size: 11px;
+}
+
+.empty-state {
+  padding: 52px 20px;
+  text-align: center;
+  color: #777;
+}
+.empty-state .icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border: 1px solid #333;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: #555;
+  background: #121212;
+}
+.empty-state h3 {
+  color: #ccc;
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.empty-state p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+.meta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+  color: #777;
+  font-size: 12px;
+}
+.meta-row b { color: #ccc; }
+
+.season-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+.season-switch button {
+  border: 1px solid #363636;
+  background: #171717;
+  color: #999;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.season-switch button.active,
+.season-switch button:hover:not(:disabled) {
+  background: #eee;
+  color: #080808;
+  border-color: #eee;
+}
+.season-switch button:disabled { opacity: .4; cursor: not-allowed; }
+
+.pagination {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.pagination button, .pagination span {
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid #363636;
+  background: #171717;
+  color: #ccc;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pagination .current {
+  background: #f2f2f2;
+  color: #090909;
+  border-color: #f2f2f2;
+}
+
+.footer {
+  border-top: 1px solid #262626;
+  padding: 22px 0;
+  color: #777;
+  font-size: 11px;
+}
+.footer .shell {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.footer b { color: #aaa; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #eee;
+  color: #111;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 12px;
+  z-index: 80;
+  box-shadow: 0 10px 35px rgba(0,0,0,.5);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: .25s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: none; }
+
+.role-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  justify-content: center;
+}
+.role-list span {
+  border: 1px solid #3a3a3a;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 11px;
+  color: #aaa;
+}
+
+.page { display: none; animation: fade .22s ease; }
+.page.active { display: block; }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Mobile */
+@media (max-width: 980px) {
+  .top { height: auto; min-height: 64px; flex-wrap: wrap; padding: 10px 0; }
+  .brand { min-width: unset; flex: 1; }
+  nav { order: 3; width: 100%; flex-basis: 100%; padding-bottom: 2px; }
+  .actions .btn.ghost { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .grid2, .grid3, .cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .shell { padding: 0 14px; }
+  .hero h1 { letter-spacing: -2px; }
+  .section-head { flex-direction: column; align-items: start; }
+  .stat { padding: 13px; }
+  .stat strong { font-size: 22px; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="shell top">
+    <a class="brand" href="#" onclick="showPage('home');return false">
+      <div class="mark">E</div>
+      <div><b>ECSL</b><small>EUROPE COUNTER STRIKE LEAGUE</small></div>
+    </a>
+    <nav id="nav">
+      <button class="active" data-page="home">ГЛАВНАЯ</button>
+      <button data-page="rating">РЕЙТИНГ</button>
+      <button data-page="matches">МАТЧИ</button>
+      <button data-page="teams">КОМАНДЫ</button>
+      <button data-page="tournaments">ТУРНИРЫ</button>
+      <button data-page="news">НОВОСТИ</button>
+      <button data-page="players">ИГРОКИ</button>
+      <button data-page="transfers">ТРАНСФЕРЫ</button>
+      <button data-page="statistics">СТАТИСТИКА</button>
+    </nav>
+    <div class="actions">
+      <button class="btn ghost" onclick="showPage('admin')">ADMIN</button>
+      <button class="btn primary" onclick="showPage('profile')">ВОЙТИ</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Independent Competitive CS2 Platform</div>
+      <h1>EUROPE<br><span>COUNTER STRIKE</span><br>LEAGUE.</h1>
+      <p>Рейтинг команд, матчи, турниры и статистика европейской сцены Counter-Strike. Одна платформа — вся соревновательная жизнь ECSL.</p>
+      <div style="display:flex;gap:9px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn primary" onclick="showPage('rating')">ОТКРЫТЬ РЕЙТИНГ ↗</button>
+        <button class="btn" onclick="showPage('tournaments')">ТУРНИРЫ</button>
+        <button class="btn" onclick="showPage('applications')">ПОДАТЬ ЗАЯВКУ</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="eyebrow">ECSL Powered Ranking</div>
+      <strong>SEASON 2026</strong>
+      <p>Официальный сезон. Рейтинг формируется только после подтверждённых матчей.</p>
+      <div class="mini"><span>СТАТУС</span><b>Ожидает данных</b></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><label>Команд</label><strong>0</strong><small>В рейтинге</small></div>
+    <div class="stat"><label>Матчей</label><strong>0</strong><small>Подтверждено</small></div>
+    <div class="stat"><label>Турниров</label><strong>0</strong><small>За сезон</small></div>
+    <div class="stat"><label>Игроков</label><strong>0</strong><small>Профили</small></div>
+  </div>
+
+  <div class="section-head">
+    <div><div class="eyebrow">Power Ranking</div><h2>Топ команд</h2></div>
+    <button class="btn" onclick="showPage('rating')">Весь рейтинг →</button>
+  </div>
+  <div class="panel">
+    <div class="empty-state">
+      <div class="icon">#</div>
+      <h3>Рейтинг пуст</h3>
+      <p>Команды появятся после регистрации и первых подтверждённых матчей.</p>
+      <button class="btn primary" onclick="showPage('applications')">Подать заявку</button>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="section-head" style="margin-top:0">
+        <div><div class="eyebrow">Latest</div><h2>Последние матчи</h2></div>
+        <button class="btn" onclick="showPage('matches')">Все →</button>
+      </div>
+      <div class="empty-state" style="padding:32px 10px"><p>Матчей пока нет</p></div>
+    </div>
+    <div class="panel">
+      <div class="section-head" style="margin-top:0">
+        <div><div class="eyebrow">Media</div><h2>Новости ECSL</h2></div>
+        <button class="btn" onclick="showPage('news')">Все →</button>
+      </div>
+      <div class="empty-state" style="padding:32px 10px"><p>Новостей пока нет</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rating" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Competitive Data</div>
+      <h2>ECSL Rating</h2>
+      <p>Официальный рейтинг · обновляется после подтверждённых матчей</p>
+    </div>
+    <button class="btn" disabled title="Нет данных">Экспорт CSV ↓</button>
+  </div>
+  <div class="meta-row">
+    <span>Сезон: <b>2026 / S1</b></span>
+    <span>·</span>
+    <span>Команд: <b>0</b></span>
+    <span>·</span>
+    <span>Обновление: <b>—</b></span>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <input class="field search" placeholder="Поиск команды..." disabled>
+      <select class="field" disabled><option>Все регионы</option></select>
+      <select class="field" disabled><option>По позиции</option></select>
+      <div class="season-switch">
+        <button class="active">S1 2026</button>
+        <button disabled>S2 2025</button>
+      </div>
+    </div>
+    <div class="empty-state">
+      <div class="icon">01</div>
+      <h3>Рейтинг пока пуст</h3>
+      <p>Позиции 1–200+ появятся после регистрации команд и подтверждения матчей. Логотипы, очки, форма и win rate будут здесь.</p>
+      <button class="btn primary" onclick="showPage('applications')">Подать заявку команды</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="eyebrow">Methodology</div>
+      <h2>Как начисляются очки</h2>
+      <p class="muted">Формула будет опубликована в регламенте. Черновая структура весов:</p>
+      <div class="match"><span>Результаты матчей</span><b>35%</b></div>
+      <div class="match"><span>Сила соперников</span><b>20%</b></div>
+      <div class="match"><span>Турнирные результаты</span><b>20%</b></div>
+      <div class="match"><span>Стабильность состава</span><b>10%</b></div>
+      <div class="match"><span>Активность</span><b>15%</b></div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Transparency</div>
+      <h2>Прозрачность</h2>
+      <p class="muted">Каждое изменение очков будет в публичном журнале. Нужна серверная база, подтверждение матчей и роли администрации.</p>
+      <button class="btn" onclick="toast('Регламент будет опубликован отдельно')">Правила рейтинга</button>
+    </div>
+  </div>
+</section>
+
+<section id="matches" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Match Center</div>
+      <h2>Матчи</h2>
+      <p>Результаты, расписание и история противостояний</p>
+    </div>
+    <span class="tag">Season 2026</span>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <input class="field search" placeholder="Поиск команды..." disabled>
+      <select class="field" disabled>
+        <option>Все матчи</option>
+        <option>Завершённые</option>
+        <option>Предстоящие</option>
+      </select>
+    </div>
+    <div class="empty-state">
+      <div class="icon">vs</div>
+      <h3>Матчей пока нет</h3>
+      <p>Здесь появятся счёт, турнир, дата, статус и ссылка на детальную страницу матча.</p>
+    </div>
+  </div>
+</section>
+
+<section id="teams" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Organizations</div>
+      <h2>Команды</h2>
+      <p>Профили, составы и результаты организаций</p>
+    </div>
+    <button class="btn primary" onclick="showPage('applications')">Подать заявку</button>
+  </div>
+  <div class="toolbar">
+    <input class="field search" placeholder="Название команды..." disabled>
+    <select class="field" disabled><option>Все регионы</option></select>
+  </div>
+  <div class="panel">
+    <div class="empty-state">
+      <div class="icon">T</div>
+      <h3>Команд пока нет</h3>
+      <p>После модерации заявок здесь появятся карточки с логотипом, очками, формой и ссылкой на профиль команды.</p>
+      <button class="btn primary" onclick="showPage('applications')">Подать заявку</button>
+    </div>
+  </div>
+</section>
+
+<section id="tournaments" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Competition Hub</div>
+      <h2>Турниры</h2>
+      <p>Календарь, сетки, группы и результаты</p>
+    </div>
+    <button class="btn primary" onclick="showPage('applications')">Заявить команду</button>
+  </div>
+  <div class="panel">
+    <div class="empty-state">
+      <div class="icon">◆</div>
+      <h3>Турниров пока нет</h3>
+      <p>После анонса здесь будут формат, даты, статус регистрации, сетки и страницы отдельных турниров.</p>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">ECSL Media</div>
+      <h2>Новости</h2>
+      <p>Официальные объявления и материалы лиги</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="empty-state">
+      <div class="icon">≡</div>
+      <h3>Новостей пока нет</h3>
+      <p>Анонсы, результаты и редакционные материалы появятся после запуска контент-системы.</p>
+    </div>
+  </div>
+</section>
+
+<section id="players" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Players</div>
+      <h2>Игроки</h2>
+      <p>База игроков и индивидуальная статистика</p>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input class="field search" placeholder="Никнейм..." disabled>
+    <select class="field" disabled>
+      <option>Все роли</option>
+      <option>AWPer</option>
+      <option>Rifler</option>
+      <option>IGL</option>
+      <option>Support</option>
+    </select>
+  </div>
+  <div class="panel">
+    <div class="empty-state">
+      <div class="icon">P</div>
+      <h3>Игроков пока нет</h3>
+      <p>Профили появятся после регистрации команд и привязки составов.</p>
+    </div>
+  </div>
+</section>
+
+<section id="transfers" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Transfer Center</div>
+      <h2>Трансферы</h2>
+      <p>Официальные переходы игроков</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="empty-state">
+      <div class="icon">↔</div>
+      <h3>Трансферов пока нет</h3>
+      <p>Формат записи: игрок · из команды · в команду · дата · источник.</p>
+    </div>
+  </div>
+</section>
+
+<section id="statistics" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Stats Hub</div>
+      <h2>Статистика</h2>
+      <p>Сводные показатели команд и игроков</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><label>Матчей</label><strong>0</strong></div>
+    <div class="stat"><label>Средний рейтинг</label><strong>—</strong></div>
+    <div class="stat"><label>Макс. рейтинг</label><strong>—</strong></div>
+    <div class="stat"><label>Активных команд</label><strong>0</strong></div>
+  </div>
+  <div class="panel">
+    <div class="empty-state">
+      <div class="icon">Σ</div>
+      <h3>Статистика недоступна</h3>
+      <p>Таблицы по командам, игрокам, картам и форме появятся после накопления матчей.</p>
+    </div>
+  </div>
+</section>
+
+<section id="applications" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Applications</div>
+      <h2>Заявки команд</h2>
+      <p>Регистрация организации в ECSL</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="eyebrow">Новая заявка</div>
+      <h2 style="margin:6px 0 14px">Регистрация</h2>
+      <input class="field" id="appTeam" placeholder="Название команды" style="width:100%;margin-bottom:8px">
+      <input class="field" id="appTag" placeholder="Тег (например NAVI)" style="width:100%;margin-bottom:8px">
+      <input class="field" id="appCaptain" placeholder="Никнейм капитана" style="width:100%;margin-bottom:8px">
+      <input class="field" id="appContact" placeholder="Discord / Telegram" style="width:100%;margin-bottom:8px">
+      <select class="field" id="appCountry" style="width:100%;margin-bottom:12px">
+        <option value="">Регион / страна</option>
+        <option>Европа</option><option>Россия</option><option>Украина</option>
+        <option>Германия</option><option>Польша</option><option>Франция</option>
+        <option>Швеция</option><option>Другое</option>
+      </select>
+      <button class="btn primary" style="width:100%" onclick="submitApp()">Отправить заявку</button>
+      <p class="muted" style="margin-top:12px;font-size:11px">Заявки сохраняются в базу Supabase.</p>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Статус</div>
+      <h2 style="margin:6px 0 14px">Ожидают проверки</h2>
+      <div class="empty-state" style="padding:36px 10px">
+        <div class="icon">0</div>
+        <h3>Заявок нет</h3>
+        <p>Новые заявки появятся здесь для модерации.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Profile</div>
+      <h2>Личный кабинет</h2>
+      <p>Авторизация через Supabase</p>
+    </div>
+  </div>
+  <div class="panel" style="max-width:460px;margin:0 auto" id="authBox">
+    <div id="authLoggedOut">
+      <h2 style="margin:0 0 6px">Вход / Регистрация</h2>
+      <p class="muted" style="margin-bottom:14px">Создай аккаунт или войди. После входа можно будет управлять заявками и профилем.</p>
+      <input class="field" id="authEmail" type="email" placeholder="Email" style="width:100%;margin-bottom:8px">
+      <input class="field" id="authPassword" type="password" placeholder="Пароль (мин. 6 символов)" style="width:100%;margin-bottom:12px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" style="flex:1" onclick="authSignIn()">Войти</button>
+        <button class="btn" style="flex:1" onclick="authSignUp()">Регистрация</button>
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:11px;text-align:center" id="authMsg"></p>
+    </div>
+    <div id="authLoggedIn" hidden>
+      <h2 style="margin:0 0 6px">Вы вошли</h2>
+      <p class="muted" id="authUserEmail" style="margin-bottom:14px"></p>
+      <div class="role-list">
+        <span>Игрок</span><span>Капитан</span><span>Организатор</span>
+        <span>Журналист</span><span>Модератор</span><span>Админ</span>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:11px;text-align:center">Роли пока демо. Назначим через админку позже.</p>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="authSignOut()">Выйти</button>
+    </div>
+  </div>
+</section>
+
+<section id="admin" class="page">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Control Center</div>
+      <h2>Admin Dashboard</h2>
+      <p>Доступ по админ-ключу</p>
+    </div>
+  </div>
+
+  <div class="panel" id="adminGate" style="max-width:420px;margin:0 auto 18px">
+    <h2 style="margin:0 0 8px">Вход администратора</h2>
+    <p class="muted" style="margin-bottom:12px">Введи админ-ключ</p>
+    <input class="field" id="adminKeyInput" type="password" placeholder="Admin key" style="width:100%;margin-bottom:10px">
+    <button class="btn primary" style="width:100%" onclick="adminLogin()">Войти как админ</button>
+    <p class="muted" id="adminKeyMsg" style="margin-top:10px;font-size:11px"></p>
+  </div>
+
+  <div id="adminPanel" hidden>
+    <div class="stats" style="margin-bottom:16px">
+      <div class="stat"><label>Заявки</label><strong id="adminAppCount">0</strong><small>pending</small></div>
+      <div class="stat"><label>Команды</label><strong id="adminTeamCount">0</strong><small>в базе</small></div>
+      <div class="stat"><label>Матчи</label><strong>0</strong><small>—</small></div>
+      <div class="stat"><label>Сессия</label><strong style="font-size:14px">ADMIN</strong><small>активна</small></div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">Applications</div>
+      <h2 style="margin:6px 0 14px">Заявки на проверку</h2>
+      <div id="adminAppsList">
+        <div class="empty-state" style="padding:28px 10px"><p>Загрузка...</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">Session</div>
+      <h2 style="margin:6px 0 10px">Админ-сессия</h2>
+      <p class="muted" style="margin-bottom:12px">Клиентский ключ. Для продакшена нужны серверные роли.</p>
+      <button class="btn" onclick="adminLogout()">Выйти из админки</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <span>© 2026 ECSL — Europe Counter Strike League</span>
+    <span>Independent competitive platform · v0.2</span>
+    <b>hype любит вас всех, особенно HOLO</b>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function el(id){return document.getElementById(id)}
+function toast(msg){
+  const t=el("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2800);
+}
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="applications") loadApplications();
+  if(id==="admin") { refreshAdminUI(); loadAdminApps(); }
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://xdxmcnkmnuftcfqoxfze.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Vxt3H9TxXmcBfTTqpr65Kg_2MrpdLGG";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function submitApp() {
+  const team = el("appTeam").value.trim();
+  const tag = el("appTag").value.trim();
+  const captain = el("appCaptain").value.trim();
+  const contact = el("appContact").value.trim();
+  const country = el("appCountry").value;
+
+  if (!team || !captain || !contact) {
+    toast("Заполни название, капитана и контакт");
+    return;
+  }
+
+  toast("Отправляем заявку...");
+
+  const { data, error } = await sb.from("applications").insert({
+    team_name: team,
+    tag: tag || null,
+    captain: captain,
+    contact: contact,
+    country: country || null,
+    status: "pending"
+  }).select();
+
+  if (error) {
+    console.error(error);
+    toast("Ошибка: " + (error.message || "не удалось отправить"));
+    return;
+  }
+
+  toast("Заявка отправлена ✓");
+  el("appTeam").value = "";
+  el("appTag").value = "";
+  el("appCaptain").value = "";
+  el("appContact").value = "";
+  el("appCountry").value = "";
+  loadApplications();
+}
+
+async function loadApplications() {
+  const box = document.querySelector("#applications .panel:last-child .empty-state");
+  if (!box) return;
+
+  const { data, error } = await sb
+    .from("applications")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(20);
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.innerHTML = `<div class="icon">0</div><h3>Заявок нет</h3><p>Новые заявки появятся здесь для модерации.</p>`;
+    return;
+  }
+
+  const list = data.map(a => `
+    <div class="match">
+      <div>
+        <b>${a.team_name}</b>
+        <small class="muted">${a.captain} · ${a.contact}${a.country ? " · " + a.country : ""}</small>
+      </div>
+      <span class="tag">${a.status}</span>
+    </div>
+  `).join("");
+
+  box.parentElement.innerHTML = `
+    <div class="eyebrow">Статус</div>
+    <h2 style="margin:6px 0 14px">Ожидают проверки (${data.length})</h2>
+    ${list}
+  `;
+}
+
+// load on start
+async function authSignUp() {
+  const email = el("authEmail").value.trim();
+  const password = el("authPassword").value;
+  if (!email || password.length < 6) {
+    el("authMsg").textContent = "Укажи email и пароль от 6 символов";
+    return;
+  }
+  el("authMsg").textContent = "Регистрация...";
+  const { data, error } = await sb.auth.signUp({ email, password });
+  if (error) {
+    el("authMsg").textContent = error.message;
+    toast("Ошибка регистрации");
+    return;
+  }
+  el("authMsg").textContent = "Проверь почту для подтверждения (если включено) или войди.";
+  toast("Аккаунт создан");
+  refreshAuth();
+}
+
+async function authSignIn() {
+  const email = el("authEmail").value.trim();
+  const password = el("authPassword").value;
+  if (!email || !password) {
+    el("authMsg").textContent = "Укажи email и пароль";
+    return;
+  }
+  el("authMsg").textContent = "Входим...";
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    el("authMsg").textContent = error.message;
+    toast("Ошибка входа");
+    return;
+  }
+  toast("Вход выполнен");
+  refreshAuth();
+}
+
+async function authSignOut() {
+  await sb.auth.signOut();
+  toast("Вы вышли");
+  refreshAuth();
+}
+
+async function refreshAuth() {
+  const { data: { session } } = await sb.auth.getSession();
+  const loggedOut = el("authLoggedOut");
+  const loggedIn = el("authLoggedIn");
+  if (!loggedOut || !loggedIn) return;
+  if (session && session.user) {
+    loggedOut.hidden = true;
+    loggedIn.hidden = false;
+    el("authUserEmail").textContent = session.user.email;
+  } else {
+    loggedOut.hidden = false;
+    loggedIn.hidden = true;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadApplications();
+  refreshAuth();
+  sb.auth.onAuthStateChange(() => refreshAuth());
+});
+
+const ADMIN_KEY = "sv_hyping2201ECSLALL";
+const ADMIN_FLAG = "ecsl_admin_ok";
+
+function isAdmin() {
+  return localStorage.getItem(ADMIN_FLAG) === "1";
+}
+
+function adminLogin() {
+  const key = (el("adminKeyInput")?.value || "").trim();
+  if (key === ADMIN_KEY) {
+    localStorage.setItem(ADMIN_FLAG, "1");
+    toast("Админ-доступ открыт");
+    refreshAdminUI();
+    loadAdminApps();
+  } else {
+    el("adminKeyMsg").textContent = "Неверный ключ";
+    toast("Неверный ключ");
+  }
+}
+
+function adminLogout() {
+  localStorage.removeItem(ADMIN_FLAG);
+  toast("Админ-сессия закрыта");
+  refreshAdminUI();
+}
+
+function refreshAdminUI() {
+  const gate = el("adminGate");
+  const panel = el("adminPanel");
+  if (!gate || !panel) return;
+  if (isAdmin()) {
+    gate.hidden = true;
+    panel.hidden = false;
+    loadAdminApps();
+  } else {
+    gate.hidden = false;
+    panel.hidden = true;
+  }
+}
+
+async function loadAdminApps() {
+  if (!isAdmin()) return;
+  const box = el("adminAppsList");
+  if (!box) return;
+
+  const { data, error } = await sb
+    .from("applications")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    box.innerHTML = `<p class="muted">Ошибка: ${error.message}</p>`;
+    return;
+  }
+
+  const pending = (data || []).filter(a => a.status === "pending");
+  if (el("adminAppCount")) el("adminAppCount").textContent = pending.length;
+
+  if (!data || data.length === 0) {
+    box.innerHTML = `<div class="empty-state" style="padding:28px 10px"><p>Заявок нет</p></div>`;
+    return;
+  }
+
+  box.innerHTML = data.map(a => `
+    <div class="match">
+      <div>
+        <b>${a.team_name}</b>
+        <small class="muted">${a.captain} · ${a.contact}${a.country ? " · " + a.country : ""}</small>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span class="tag">${a.status}</span>
+        ${a.status === "pending" ? `
+          <button class="btn" style="padding:6px 10px;font-size:11px" onclick="setAppStatus('${a.id}','approved')">✓</button>
+          <button class="btn" style="padding:6px 10px;font-size:11px" onclick="setAppStatus('${a.id}','rejected')">✕</button>
+        ` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+async function setAppStatus(id, status) {
+  if (!isAdmin()) return;
+  const { error } = await sb.from("applications").update({ status }).eq("id", id);
+  if (error) {
+    toast("Ошибка: " + error.message);
+    return;
+  }
+  toast(status === "approved" ? "Одобрено" : "Отклонено");
+  loadAdminApps();
+  loadApplications();
+}
+
+// hook into showPage
+const _origShowPage = typeof showPage === "function" ? showPage : null;
+
+  refreshAdminUI();
+
+</script>
+
+</body>
+</html>
